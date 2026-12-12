@@ -1,24 +1,20 @@
 import { randomInt } from "node:crypto";
-import type { Role, User, UserDB } from "../types/user";
+import type { Role, User } from "../types/user";
+import { UserModel } from "../models/user.model";
 
-const userDB: UserDB[] = [];
 
 const userServices = {
-    create: (user: User) => {
-        userDB.push({
-            id: randomInt(1, 1_000_000),
-            ...user
+    create: async (user: User) => {
+        await UserModel.create(user);
+    },
+    findByEmail: async (email: string): Promise<User | null> => {
+        const userFound = await UserModel.findOne({
+            email
         })
+        return userFound
     },
-    findByEmail: (email: string): UserDB | null => {
-        const userFound = userDB.find(user => user.email === email);
-        if (!userFound) {
-           return null; 
-        };
-        return userFound;
-    },
-    list: () => {
-        return userDB;
+    list: async (): Promise<User[]> => {
+        return await UserModel.find();
     }
 }
 

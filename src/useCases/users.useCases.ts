@@ -4,7 +4,7 @@ import bcryptjs from "bcryptjs";
 
 const userUseCases = {
     create: async (user: User) => {
-        const userFound = userServices.findByEmail(user.email);
+        const userFound = await userServices.findByEmail(user.email);
         if (userFound) {
             throw new Error('USER-ALREADY-EXISTS')
         }
